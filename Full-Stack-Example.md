@@ -11,11 +11,21 @@ The most common question then is: for my query sequences, I want to know where t
 epa-ng can answer this question, but it needs a handful of other programs to prepare the data and to perform any in-depth post analysis you might require for your research.
 
 ## Step 1: Selecting the reference sequences
-This is the most biologically involved step (apart from the wet-lab work), as
+This is the most biologically involved step (apart from the wet-lab work), as it required knowledge of the environment the query sequences were sampled from, the organisms that are suspected to inhabit it, possible contaminants, and so on.
+
+Some general advice I can give here:
+* we found its more robust to include representative sequences of a species, or even genus, rather than many, as too high similarity will just produce many placements of low certainty, spread across many members of such a group. This unneccesarily increases runtime.
+* include as much diversity as possible
+* keep in mind that the tree should still be small enough to visualize (unless you reduce its size during post processing), and there are limits to how big of a tree and alignment the programs involved can handle
 
 ## Step 2: Building a reference alignment and tree
+This can be done using standard methods. The only requirement that epa-ng (currently) imposes, is that you should remember / obtain the model parameters with which the tree was inferred, and supply them to epa-ng when calling the main placement routine (currently only the GTRGAMMA model is supported).
+
+More on this later.
 
 ## Step 3: Aligning the query sequences
+Now that you have a reference MSA, we need to align our queries against it. There are multiple tools to do this, but we usually reccomend either [hmmer](http://hmmer.org/)/[hmmalign](http://www.csb.yale.edu/userguides/seq/hmmer/docs/node18.html), or [papara](https://sco.h-its.org/exelixis/web/software/papara/index.html)
+
 
 ## Step 4: Placing the query sequences
 
