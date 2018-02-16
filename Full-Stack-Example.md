@@ -26,7 +26,34 @@ More on this later.
 ## Step 3: Aligning the query sequences
 Now that you have a reference MSA, we need to align our queries against it. There are multiple tools to do this, but we usually reccomend either [hmmer](http://hmmer.org/)/[hmmalign](http://www.csb.yale.edu/userguides/seq/hmmer/docs/node18.html), or [papara](https://sco.h-its.org/exelixis/web/software/papara/index.html)
 
+papara actually takes the reference tree into account when aligning sequences, and a call to it would look something like
+
+```
+papara -t $TREE -s $REF_MSA -q $QRY -r -n some_name
+```
+(tree in newick, ref_msa in phylip and qry in fasta format)
+
+Note the `-r` option: this is vital to ensure comparability between different query files for the same reference tree, as it forces papara not to add any sites to the original reference alignment!
 
 ## Step 4: Placing the query sequences
+Before the actual placement can commence, we need to explicitly prepare the input, as epa-ng (currently) only accepts separate query and reference alignment files, both in fasta (or bfast) format. Papara, for example, outputs the aligned queries together with the reference MSA, in phylip format.
+
+(there will be a convenience function for this shortly)
+
+Finally, the actual call to epa-ng will look something like
+```
+epa-ng --tree $TREE --ref-msa $REF_MSA --query $QRY_MSA --out-dir $OUT --model $INFO
+```
+$INFO is used to pass the aforementioned model parameters of the reference tree to epa-ng.
+It may (currently) be one of two things: either a [raxml-ng](https://github.com/amkozlov/raxml-ng)-style [model descriptor](https://github.com/amkozlov/raxml-ng/wiki/Input-data#single-model), like so:
+```
+GTR{0.7/1.8/1.2/0.6/3.0/1.0}+FU{0.25/0.23/0.30/0.22}+G4{0.47}
+```
+
+or, alternatively, a RAxML_info file resulting from a call using its `-f e`-option, looking something like
+
+```
+raxmlHPC-AVX -f e -s $REF_MSA -t $TREE -n info -m GTRGAMMAX
+```
 
 ## Step 5 and onward: Visualization, post-analysis
