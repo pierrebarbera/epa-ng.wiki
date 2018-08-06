@@ -57,3 +57,14 @@ raxmlHPC-AVX -f e -s $REF_MSA -t $TREE -n info -m GTRGAMMAX
 ```
 
 ## Step 5 and onward: Visualization, post-analysis
+Multiple options for post-analysis of placement data, as it is produced by EPA-ng, exist.
+
+### `guppy`
+[Guppy](https://matsen.github.io/pplacer/generated_rst/guppy.html) is the command line placement post-analysis tool by the developers of `pplacer` and is fully compatible with the output of EPA-ng. It offers features such as Squash Clustering, Edge-PCA, diversity analysis, splitting place files, and more.
+However it is not in active development for some time now, and has some performance caveats which are noticable with medium to large data.
+
+### `gappa`
+[gappa](https://github.com/lczech/gappa) is a command line placement post analysis tool akin to `guppy` that implements some of the most relevant features of `guppy` in a more performant way as well as novel methods introduced [here](https://www.biorxiv.org/content/early/2018/04/11/299792) and [here](https://www.biorxiv.org/content/early/2018/06/14/346353). It also includes a algorithm to perform taxonomic assignment based on the reference tree itself, described [here](https://github.com/lczech/gappa/wiki/Subcommand:-assign).
+
+### genesis
+[genesis](https://github.com/lczech/genesis) is the C++ library on which `gappa` is built. It includes a wide range of features to do just about anything regarding placement data, and phylogenetics in general. It comes with a convenient feature that allows you to simply write a script-like single `.cpp` file, drop it in genesis' `apps` folder and have it be compiled alongside the library itself, generating a executable per such app. This is what I use most often. (I have some of these apps available [here](https://github.com/Pbdas/genesis-apps), use at your own risk!)
