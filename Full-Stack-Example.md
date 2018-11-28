@@ -35,11 +35,14 @@ papara -t $TREE -s $REF_MSA -q $QRY -r -n some_name
 
 Note the `-r` option: this is vital to ensure comparability between different query files for the same reference tree, as it forces papara not to add any sites to the original reference alignment!
 
+Next, before the actual placement can commence, we need to explicitly prepare the input, as epa-ng (currently) only accepts separate query and reference alignment files, both in fasta (or bfast) format. Papara, for example, outputs the aligned queries together with the reference MSA, in phylip format.
+
+This can be done directly with epa-ng now, using the `--split` function:
+
+```
+epa-ng --split ref_alignment query_alignments+
+```
 ## Step 4: Placing the query sequences
-Before the actual placement can commence, we need to explicitly prepare the input, as epa-ng (currently) only accepts separate query and reference alignment files, both in fasta (or bfast) format. Papara, for example, outputs the aligned queries together with the reference MSA, in phylip format.
-
-(there will be a convenience function for this shortly)
-
 Finally, the actual call to epa-ng will look something like
 ```
 epa-ng --tree $TREE --ref-msa $REF_MSA --query $QRY_MSA --out-dir $OUT --model $INFO
